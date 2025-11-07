@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import './App.css';
 
 
@@ -32,12 +32,21 @@ function App() {
 
   // Função de manipulação ao enviar o formulário
   const handleSubmit = (e) => {
-    e.preventDefault();
-    // Aqui você pode adicionar a lógica para enviar os dados para a API posteriormente
+    e.preventDefault()
+    // adicionar a lógica para enviar os dados para a API 
+    fetch('https//www',{
+        method: 'POST',
+        body:JSON.stringify()
+    })
+    
     console.log(formData);
     alert('Formulário enviado com sucesso!');
   };
-
+useEffect (() => {
+  fetch('api.alanleiser.com/')
+  .then(response => response.json)
+  .then(data => console.log(data))
+})
   return (
     <div className="App">
       <h1>Formulário de Cadastro</h1>
