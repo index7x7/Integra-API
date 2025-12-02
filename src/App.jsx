@@ -30,11 +30,11 @@ function App() {
     }));
   };
 
-  // Função de manipulação ao enviar o formulário
+  // Função de manipulação ao enviar o formulário POST
   const handleSubmit = (e) => {
     e.preventDefault()
-    // adicionar a lógica para enviar os dados para a API 
-    fetch('https//www',{
+    // enviar os dados para a API 
+    fetch('api.alanleiser.com/',{
         method: 'POST',
         body:JSON.stringify()
     })
@@ -42,6 +42,7 @@ function App() {
     console.log(formData);
     alert('Formulário enviado com sucesso!');
   };
+  // Faz um GET na APi quando o app inicia 
 useEffect (() => {
   fetch('api.alanleiser.com/')
   .then(response => response.json)
@@ -50,7 +51,10 @@ useEffect (() => {
   return (
     <div className="App">
       <h1>Formulário de Cadastro</h1>
-      <form onSubmit={handleSubmit}>
+
+      {/* Evia os dados para a api POST */}
+
+      <form onSubmit={handleSubmit}>  
         <label htmlFor="nome">Nome:</label>
         <input
           type="text"
@@ -83,7 +87,7 @@ useEffect (() => {
           placeholder="Digite seu telefone"
           value={formData.telefone}
           onChange={handleChange}
-          required
+        
         />
         <br /><br />
 
@@ -137,7 +141,7 @@ useEffect (() => {
           placeholder="Digite sua última série"
           value={formData.ultimaSerie}
           onChange={handleChange}
-          required
+          
         />
         <br /><br />
 
@@ -149,7 +153,7 @@ useEffect (() => {
           placeholder="Digite seu último jogo"
           value={formData.ultimoJogo}
           onChange={handleChange}
-          required
+          
         />
         <br /><br />
 
@@ -161,7 +165,7 @@ useEffect (() => {
           placeholder="Qual sua música?"
           value={formData.musica}
           onChange={handleChange}
-          required
+         
         />
         <br /><br />
 
@@ -173,7 +177,7 @@ useEffect (() => {
           placeholder="Qual seu gênero?"
           value={formData.genero}
           onChange={handleChange}
-          required
+          
         />
         <br /><br />
 
@@ -185,7 +189,7 @@ useEffect (() => {
           placeholder="Qual sua habilidade especial?"
           value={formData.habilidade}
           onChange={handleChange}
-          required
+          
         />
         <br /><br />
 
@@ -197,7 +201,7 @@ useEffect (() => {
           placeholder="Qual seu poder especial?"
           value={formData.poder}
           onChange={handleChange}
-          required
+        
         />
         <br /><br />
 
@@ -209,7 +213,7 @@ useEffect (() => {
           placeholder="Qual time você torce?"
           value={formData.time}
           onChange={handleChange}
-          required
+    
         />
         <br /><br />
 
